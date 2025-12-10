@@ -28,8 +28,18 @@
       color: var(--text-primary);
     }
 
-    body.preview-active {
-      overflow: hidden;
+    body.preview-active { overflow: hidden; }
+
+    /* ===== 아이콘 ===== */
+    .icon {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .icon-lg {
+      width: 32px;
+      height: 32px;
     }
 
     /* ===== 메인 레이아웃 ===== */
@@ -165,10 +175,19 @@
       border: 1px solid var(--border-light);
     }
 
+    .btn-secondary:hover { border-color: var(--text-tertiary); }
+
     .btn-outline {
       background-color: #fff;
       color: var(--primary);
       border: 1px solid var(--primary);
+    }
+
+    .btn-outline:hover { background-color: #F0F5FF; }
+
+    .btn-icon {
+      padding: 8px;
+      border-radius: 6px;
     }
 
     /* ===== 콘텐츠 유형 선택 ===== */
@@ -196,7 +215,12 @@
       background-color: #F0F5FF;
     }
 
-    .type-card .icon { font-size: 32px; margin-bottom: 12px; }
+    .type-card .type-icon {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 12px;
+      color: var(--primary);
+    }
     .type-card .title { font-size: 16px; font-weight: 600; }
     .type-card .desc { font-size: 14px; color: var(--text-tertiary); margin-top: 4px; }
 
@@ -218,38 +242,15 @@
       background: none;
       border: none;
       cursor: pointer;
-      font-size: 20px;
-      padding: 0;
-    }
-
-    /* ===== 편집 모드 (Step 3) ===== */
-    .edit-mode-header {
+      padding: 4px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      margin-bottom: 24px;
-      flex-wrap: wrap;
-      gap: 16px;
+      justify-content: center;
+      border-radius: 6px;
+      color: var(--text-secondary);
     }
 
-    .edit-mode-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .code-block {
-      background-color: var(--text-primary);
-      color: #ddd;
-      padding: 24px;
-      border-radius: 12px;
-      font-size: 13px;
-      font-family: 'Consolas', 'Monaco', monospace;
-      overflow: auto;
-      max-height: 400px;
-      white-space: pre-wrap;
-      word-break: break-all;
-    }
+    .back-btn:hover { background: var(--surface); }
 
     /* ===== 프리뷰 모드 (전체 화면) ===== */
     .preview-mode {
@@ -272,6 +273,7 @@
       justify-content: space-between;
       align-items: center;
       flex-shrink: 0;
+      gap: 16px;
     }
 
     .preview-toolbar-left {
@@ -314,12 +316,19 @@
       border-color: var(--primary);
     }
 
+    .device-btn.active svg { color: #fff; }
+
+    .toolbar-divider {
+      width: 1px;
+      height: 24px;
+      background: var(--border-light);
+      margin: 0 8px;
+    }
+
     .width-control {
       display: flex;
       align-items: center;
       gap: 8px;
-      padding-left: 16px;
-      border-left: 1px solid var(--border-light);
     }
 
     .width-slider { width: 100px; cursor: pointer; }
@@ -358,39 +367,126 @@
       display: block;
     }
 
-    /* ===== 유틸리티 ===== */
-    .hidden { display: none !important; }
+    /* ===== 코드 패널 (슬라이드) ===== */
+    .code-panel {
+      position: fixed;
+      top: 0;
+      right: -500px;
+      width: 500px;
+      height: 100vh;
+      background: #fff;
+      box-shadow: -4px 0 24px rgba(0,0,0,0.15);
+      z-index: 1100;
+      display: flex;
+      flex-direction: column;
+      transition: right 0.3s ease;
+    }
 
-    .spinner { animation: spin 1s linear infinite; }
+    .code-panel.open { right: 0; }
+
+    .code-panel-header {
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .code-panel-header h3 {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .code-panel-actions {
+      display: flex;
+      gap: 8px;
+      padding: 12px 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .code-panel-body {
+      flex: 1;
+      overflow: auto;
+      padding: 0;
+    }
+
+    .code-block {
+      background-color: var(--text-primary);
+      color: #ddd;
+      padding: 24px;
+      font-size: 12px;
+      font-family: 'Consolas', 'Monaco', monospace;
+      white-space: pre-wrap;
+      word-break: break-all;
+      min-height: 100%;
+      margin: 0;
+    }
+
+    .code-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.3);
+      z-index: 1050;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s;
+    }
+
+    .code-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* ===== 로딩 스피너 ===== */
+    .spinner {
+      animation: spin 1s linear infinite;
+    }
+
     @keyframes spin {
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
     }
 
+    /* ===== 유틸리티 ===== */
+    .hidden { display: none !important; }
+
     /* ===== 반응형 ===== */
     @media (max-width: 768px) {
       .grid-2, .grid-3 { grid-template-columns: 1fr; }
       .type-selector { flex-direction: column; }
-      .preview-toolbar { flex-direction: column; gap: 12px; }
-      .preview-toolbar-center { order: -1; }
+      .preview-toolbar {
+        flex-wrap: wrap;
+        padding: 12px 16px;
+      }
+      .preview-toolbar-center {
+        order: -1;
+        width: 100%;
+        justify-content: center;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 8px;
+      }
+      .code-panel { width: 100%; right: -100%; }
     }
   </style>
 </head>
 <body>
 
-  <!-- ========== 메인 래퍼 (Step 1, 2, 편집모드) ========== -->
+  <!-- ========== 메인 래퍼 (Step 1, 2) ========== -->
   <div class="main-wrapper" id="main-wrapper">
     <!-- 헤더 -->
     <div class="header" id="main-header">
       <h1>위니브 랜딩페이지 생성기</h1>
-      <p>AI가 마케팅 카피와 이미지를 자동으로 생성합니다</p>
+      <p>AI가 마케팅 카피를 자동으로 생성합니다</p>
     </div>
 
     <!-- 스텝 인디케이터 -->
     <div class="step-indicator" id="step-indicator">
       <div class="step-dot active" id="dot-1">1</div>
       <div class="step-dot inactive" id="dot-2">2</div>
-      <div class="step-dot inactive" id="dot-3">3</div>
     </div>
 
     <!-- Step 1: API 키 + 타입 선택 -->
@@ -409,12 +505,16 @@
         <label class="form-label">콘텐츠 유형</label>
         <div class="type-selector">
           <div class="type-card" data-type="vod" onclick="selectContentType('vod')">
-            <div class="icon">🎬</div>
+            <svg class="type-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="m15.75 10.5 4.72-4.72a.75.75 0 0 1 1.28.53v11.38a.75.75 0 0 1-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 0 0 2.25-2.25v-9a2.25 2.25 0 0 0-2.25-2.25h-9A2.25 2.25 0 0 0 2.25 7.5v9a2.25 2.25 0 0 0 2.25 2.25Z" />
+            </svg>
             <div class="title">VOD 강의</div>
             <div class="desc">위니버시티</div>
           </div>
           <div class="type-card" data-type="ebook" onclick="selectContentType('ebook')">
-            <div class="icon">📚</div>
+            <svg class="type-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25" />
+            </svg>
             <div class="title">전자책</div>
             <div class="desc">위니북스</div>
           </div>
@@ -427,7 +527,11 @@
     <!-- Step 2: 정보 입력 -->
     <div class="card hidden" id="step-2">
       <div class="step-title">
-        <button class="back-btn" onclick="goToStep(1)">←</button>
+        <button class="back-btn" onclick="goToStep(1)">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
+          </svg>
+        </button>
         <h2 id="step-2-title">VOD 강의 정보 입력</h2>
       </div>
 
@@ -482,41 +586,6 @@
         랜딩페이지 생성하기
       </button>
     </div>
-
-    <!-- Step 3: 편집 모드 -->
-    <div class="card hidden" id="step-3">
-      <div class="edit-mode-header">
-        <div class="step-title" style="margin-bottom: 0;">
-          <button class="back-btn" onclick="goToStep(2)">←</button>
-          <h2>생성 완료</h2>
-        </div>
-        <div class="edit-mode-actions">
-          <button class="btn btn-primary" style="width: auto; padding: 12px 24px;" onclick="openPreviewMode()">
-            🖥️ 프리뷰 모드
-          </button>
-          <button class="btn btn-secondary" style="padding: 12px 24px;" onclick="copyCode()">
-            📋 코드 복사
-          </button>
-          <button class="btn btn-outline" style="padding: 12px 24px;" onclick="downloadHTML()">
-            ⬇️ 다운로드
-          </button>
-        </div>
-      </div>
-
-      <div style="margin-bottom: 16px;">
-        <p style="font-size: 14px; color: var(--text-secondary);">
-          생성된 HTML 코드입니다. <strong>프리뷰 모드</strong>에서 실제 화면을 확인하세요.
-        </p>
-      </div>
-
-      <pre class="code-block" id="code-output"></pre>
-
-      <div style="margin-top: 24px; text-align: center;">
-        <button class="btn btn-secondary" onclick="regenerate()">
-          🔄 다시 생성하기
-        </button>
-      </div>
-    </div>
   </div>
 
   <!-- ========== 프리뷰 모드 (전체 화면) ========== -->
@@ -524,22 +593,36 @@
     <!-- 상단 툴바 -->
     <div class="preview-toolbar">
       <div class="preview-toolbar-left">
-        <button class="btn btn-secondary" style="padding: 8px 16px;" onclick="closePreviewMode()">
-          ← 편집 모드
+        <button class="btn btn-secondary" style="padding: 8px 16px;" onclick="goBackToEdit()">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
+          </svg>
+          편집 모드
         </button>
         <span style="font-size: 14px; color: var(--text-secondary);" id="preview-title">프리뷰</span>
       </div>
 
       <div class="preview-toolbar-center">
         <button class="device-btn active" data-width="1440" onclick="setPreviewWidth(1440, this)">
-          🖥️ 데스크톱
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 0 1-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0 1 15 18.257V17.25m6-12V15a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 15V5.25m18 0A2.25 2.25 0 0 0 18.75 3H5.25A2.25 2.25 0 0 0 3 5.25m18 0V12a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 12V5.25" />
+          </svg>
+          데스크톱
         </button>
         <button class="device-btn" data-width="768" onclick="setPreviewWidth(768, this)">
-          📱 태블릿
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5h3m-6.75 2.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-15a2.25 2.25 0 0 0-2.25-2.25H6.75A2.25 2.25 0 0 0 4.5 4.5v15a2.25 2.25 0 0 0 2.25 2.25Z" />
+          </svg>
+          태블릿
         </button>
         <button class="device-btn" data-width="375" onclick="setPreviewWidth(375, this)">
-          📱 모바일
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 0 0 6 3.75v16.5a2.25 2.25 0 0 0 2.25 2.25h7.5A2.25 2.25 0 0 0 18 20.25V3.75a2.25 2.25 0 0 0-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3" />
+          </svg>
+          모바일
         </button>
+
+        <div class="toolbar-divider"></div>
 
         <div class="width-control">
           <input type="range" class="width-slider" id="width-slider" min="320" max="1920" value="1440" oninput="updatePreviewWidth(this.value)">
@@ -549,14 +632,26 @@
       </div>
 
       <div class="preview-toolbar-right">
-        <button class="btn btn-secondary" style="padding: 8px 16px;" onclick="copyCode()">
-          📋 복사
+        <button class="btn btn-secondary" style="padding: 8px 16px;" onclick="toggleCodePanel()">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75 22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3-4.5 16.5" />
+          </svg>
+          코드
         </button>
-        <button class="btn btn-outline" style="padding: 8px 16px;" onclick="downloadHTML()">
-          ⬇️ 다운로드
+        <button class="btn btn-secondary btn-icon" style="padding: 8px;" onclick="copyCode()" title="코드 복사">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.666 3.888A2.25 2.25 0 0 0 13.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 0 1-.75.75H9a.75.75 0 0 1-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 0 1-2.25 2.25H6.75A2.25 2.25 0 0 1 4.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 0 1 1.927-.184" />
+          </svg>
         </button>
-        <button class="btn btn-outline" style="padding: 8px 16px;" onclick="openInNewTab()">
-          ↗️ 새 탭
+        <button class="btn btn-secondary btn-icon" style="padding: 8px;" onclick="downloadHTML()" title="다운로드">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
+          </svg>
+        </button>
+        <button class="btn btn-secondary btn-icon" style="padding: 8px;" onclick="openInNewTab()" title="새 탭에서 열기">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+          </svg>
         </button>
       </div>
     </div>
@@ -569,6 +664,36 @@
     </div>
   </div>
 
+  <!-- ========== 코드 패널 (슬라이드) ========== -->
+  <div class="code-overlay" id="code-overlay" onclick="toggleCodePanel()"></div>
+  <div class="code-panel" id="code-panel">
+    <div class="code-panel-header">
+      <h3>HTML 코드</h3>
+      <button class="btn btn-secondary btn-icon" style="padding: 6px;" onclick="toggleCodePanel()">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <div class="code-panel-actions">
+      <button class="btn btn-secondary" style="padding: 8px 16px; flex: 1;" onclick="copyCode()">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.666 3.888A2.25 2.25 0 0 0 13.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 0 1-.75.75H9a.75.75 0 0 1-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 0 1-2.25 2.25H6.75A2.25 2.25 0 0 1 4.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 0 1 1.927-.184" />
+        </svg>
+        복사
+      </button>
+      <button class="btn btn-outline" style="padding: 8px 16px; flex: 1;" onclick="downloadHTML()">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
+        </svg>
+        다운로드
+      </button>
+    </div>
+    <div class="code-panel-body">
+      <pre class="code-block" id="code-output"></pre>
+    </div>
+  </div>
+
   <script>
     // ===== 상태 관리 =====
     let state = {
@@ -578,20 +703,8 @@
       formData: {},
       generatedData: null,
       previewWidth: 1440,
-      isPreviewMode: false
-    };
-
-    // ===== 디자인 시스템 색상 =====
-    const colors = {
-      primary: '#2E6FF2',
-      primaryDark: '#3075FF',
-      background: '#FFFFFF',
-      surface: '#F3F5FA',
-      border: '#E8EAED',
-      borderLight: '#D9DBE0',
-      textPrimary: '#121314',
-      textSecondary: '#47494D',
-      textTertiary: '#8D9299'
+      isPreviewMode: false,
+      isCodePanelOpen: false
     };
 
     // ===== Step 1: 콘텐츠 유형 선택 =====
@@ -617,12 +730,18 @@
       document.querySelectorAll('.card').forEach(card => card.classList.add('hidden'));
       document.getElementById(`step-${step}`).classList.remove('hidden');
 
-      for (let i = 1; i <= 3; i++) {
+      for (let i = 1; i <= 2; i++) {
         const dot = document.getElementById(`dot-${i}`);
         dot.className = i <= step ? 'step-dot active' : 'step-dot inactive';
       }
 
       if (step === 2) updateLabels();
+    }
+
+    // ===== 편집 모드로 돌아가기 =====
+    function goBackToEdit() {
+      closePreviewMode();
+      goToStep(2);
     }
 
     // ===== 라벨 업데이트 =====
@@ -887,7 +1006,7 @@
 
       const btn = document.getElementById('btn-generate');
       btn.disabled = true;
-      btn.innerHTML = '<span class="spinner">🔄</span> AI가 생성 중... (약 20초)';
+      btn.innerHTML = '<svg class="icon spinner" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99" /></svg> AI가 생성 중... (약 20초)';
 
       try {
         const prompt = buildCopywritingPrompt(state.formData, state.contentType);
@@ -900,7 +1019,7 @@
         };
 
         showResult();
-        goToStep(3);
+        openPreviewMode();
 
       } catch (error) {
         alert('생성 중 오류: ' + error.message);
@@ -932,6 +1051,17 @@
       document.body.classList.remove('preview-active');
       document.getElementById('preview-mode').classList.add('hidden');
       document.getElementById('main-wrapper').classList.remove('hidden');
+
+      if (state.isCodePanelOpen) {
+        toggleCodePanel();
+      }
+    }
+
+    // ===== 코드 패널 토글 =====
+    function toggleCodePanel() {
+      state.isCodePanelOpen = !state.isCodePanelOpen;
+      document.getElementById('code-panel').classList.toggle('open', state.isCodePanelOpen);
+      document.getElementById('code-overlay').classList.toggle('open', state.isCodePanelOpen);
     }
 
     // ===== 반응형 미리보기 =====
@@ -983,15 +1113,14 @@
       window.open(url, '_blank');
     }
 
-    function regenerate() {
-      state.generatedData = null;
-      goToStep(2);
-    }
-
-    // ESC 키로 프리뷰 모드 닫기
+    // ESC 키로 프리뷰 모드 닫기 / 코드 패널 닫기
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && state.isPreviewMode) {
-        closePreviewMode();
+      if (e.key === 'Escape') {
+        if (state.isCodePanelOpen) {
+          toggleCodePanel();
+        } else if (state.isPreviewMode) {
+          goBackToEdit();
+        }
       }
     });
   </script>
